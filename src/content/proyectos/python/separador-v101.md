@@ -7,7 +7,7 @@ imageUrl: "/projects/separador-v101/separador.png"
 projectUrl: "https://github.com/luisjcm/separador-bifasico-v101"
 isNew: true
 badge: "Nuevo"
-order: 7
+order: 10
 category: "python"
 images:
 - "/projects/separador-v101/separador.png"
