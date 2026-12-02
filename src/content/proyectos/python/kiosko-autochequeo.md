@@ -14,9 +14,10 @@ order: 8
 category: "python"
 images:
 - "/projects/kiosko-autochequeo/kiosko.png"
-- "/projects/kiosko-autochequeo/modo-dev.png"
-- "/projects/kiosko-autochequeo/estados-ui.png"
-- "/projects/kiosko-autochequeo/impresion-fisica.png"
+- "/projects/kiosko-autochequeo/kiosko1.png"
+- "/projects/kiosko-autochequeo/kiosko2.png"
+- "/projects/kiosko-autochequeo/kiosko3.png"
+- "/projects/kiosko-autochequeo/kiosko4.png"
 ---
 
 Desarrollo de un agente autónomo en segundo plano para kioskos de autochequeo aeronáutico, diseñado para que los pasajeros completen su *web check-in* y obtengan su *boarding pass* físico en **~5 segundos**, **eliminando por completo la dependencia de terminales dedicadas y software intermediario (*middleware*) de impresión**.
