@@ -6,7 +6,8 @@ import Footer from './components/Footer';
 import Home from './pages/Home';
 import Background from './components/ui/Background';
 
-const ProjectDetail = lazy(() => import('./pages/ProjectDetail'));
+//const ProjectDetail = lazy(() => import('./pages/ProjectDetail'));
+const ProjectDetailV2 = lazy(() => import('./pages/ProjectDetailV2'));
 const ProjectsIndex = lazy(() => import('./pages/ProjectsIndex'));
 const SobreMi = lazy(() => import('./pages/SobreMi'));
 const Contacto = lazy(() => import('./pages/Contacto'));
@@ -26,7 +27,8 @@ function App() {
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/proyectos" element={<ProjectsIndex />} />
-              <Route path="/proyectos/:slug" element={<ProjectDetail />} />
+              {/*<Route path="/proyectos/:slug" element={<ProjectDetail />} />*/}
+              <Route path="/proyectos/:slug" element={<ProjectDetailV2 />} />
               <Route path="/sobre-mi" element={<SobreMi />} />
               <Route path="/contacto" element={<Contacto />} />
 

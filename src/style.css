@@ -79,3 +79,153 @@
 @media (prefers-reduced-motion: reduce) {
   .tab-skeleton__item { animation: none; }
 }
+
+
+/* =============================================================================
+   NUEVO — CONTENIDO MARKDOWN DE PROYECTOS  (.project-prose)
+   PEGAR AL FINAL de src/style.css (después del bloque de prefers-reduced-motion).
+
+   ¿Por qué CSS aparte y no clases de Tailwind inline?
+   El HTML sale de `marked` (<p>, <ul>, <li>...) y no podemos ponerle clases a
+   cada etiqueta. Con una clase contenedora (.project-prose) estilamos TODO lo
+   que hay dentro de una sola vez. Solo usamos tus variables --color-brand-*,
+   así que los colores siguen viniendo de tokens.css (no se toca la paleta).
+   ========================================================================== */
+
+/* Base del texto: tamaño legible y interlineado amplio (leading 1.75) */
+.project-prose {
+  color: var(--color-brand-muted);
+  font-size: 0.9375rem;      /* 15px */
+  line-height: 1.75;
+}
+
+/* "Selector de lechuza": > * + * = a todo hijo directo que tenga un hermano
+   ANTES, súmale margen arriba. Así el espaciado vive entre elementos y nunca
+   sobra margen arriba del primero ni abajo del último. */
+.project-prose > * + * {
+  margin-top: 1.25rem;
+}
+
+/* Líneas de ~68 caracteres: el largo ideal para leer sin cansarse */
+.project-prose p {
+  max-width: 68ch;
+}
+
+/* **negritas** del markdown: blanco para que resalten sobre el gris */
+.project-prose strong {
+  color: var(--color-brand-text);
+  font-weight: 600;
+}
+
+/* `código` en línea: chip monoespaciado con tu azul de acento */
+.project-prose code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.8em;
+  padding: 0.15em 0.45em;
+  border-radius: 0.375rem;
+  background: var(--color-brand-surface-subtle);
+  border: 1px solid color-mix(in srgb, var(--color-brand-border) 70%, transparent);
+  color: var(--color-brand-accent);
+}
+
+/* Enlaces dentro del texto */
+.project-prose a {
+  color: var(--color-brand-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Títulos de sección (### en el .md): línea azul + texto blanco */
+.project-prose h2,
+.project-prose h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--color-brand-text);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin-top: 2.5rem;
+}
+.project-prose h2 { font-size: 1.375rem; }
+.project-prose h3 { font-size: 1.25rem; }
+
+/* ::before crea un elemento decorativo ANTES del texto sin tocar el HTML */
+.project-prose h2::before,
+.project-prose h3::before {
+  content: '';
+  width: 1.5rem;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--color-brand-accent);
+  flex-shrink: 0;
+}
+
+/* Si el primer elemento es un título, no necesita margen arriba */
+.project-prose > :first-child {
+  margin-top: 0;
+}
+
+/* ---------- LISTAS → TARJETAS NUMERADAS ----------
+   Cada "- **Título:** texto" del .md se vuelve una tarjeta.
+   Esta es la pieza que arregla el desbalance: el texto largo ahora está
+   dividido en bloques escaneables en vez de un muro de texto. */
+.project-prose ul {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0.875rem;
+  counter-reset: feature;   /* reinicia el contador en cada lista */
+}
+
+.project-prose li {
+  counter-increment: feature;   /* suma 1 por cada <li> */
+  position: relative;           /* para ubicar el número con absolute */
+  padding: 1.125rem 1.25rem 1.125rem 3.75rem;  /* izquierda grande: ahí va el número */
+  border-radius: 1rem;
+  border: 1px solid color-mix(in srgb, var(--color-brand-border) 60%, transparent);
+  background: color-mix(in srgb, var(--color-brand-surface) 45%, transparent);
+  transition: border-color 0.3s ease, background 0.3s ease;
+}
+
+.project-prose li:hover {
+  border-color: color-mix(in srgb, var(--color-brand-accent) 50%, transparent);
+  background: color-mix(in srgb, var(--color-brand-surface) 70%, transparent);
+}
+
+/* Número 01, 02, 03... generado con el contador de CSS */
+.project-prose li::before {
+  content: counter(feature, decimal-leading-zero);
+  position: absolute;
+  left: 1.25rem;
+  top: 1.2rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--color-brand-accent);
+}
+
+/* El título en negrita al inicio de cada <li> pasa a ser su propia línea */
+.project-prose li > strong:first-child {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+/* En móvil el número pasa ARRIBA del título para no perder ancho de lectura */
+@media (max-width: 640px) {
+  .project-prose li {
+    padding: 2.75rem 1.125rem 1.125rem 1.125rem;
+  }
+  .project-prose li::before {
+    left: 1.125rem;
+    top: 1.05rem;
+  }
+}
+
+.project-prose hr {
+  border: 0;
+  border-top: 1px solid color-mix(in srgb, var(--color-brand-border) 60%, transparent);
+  margin: 2rem 0;
+}

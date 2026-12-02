@@ -1,6 +1,9 @@
 ---
 title: Kiosko de Autochequeo Aeronáutico | Impresión Directa AEA
 description: Agente autónomo en Python para kioskos de autochequeo que intercepta tarjetas de embarque en memoria vía CDP, decodifica IATA BCBP e imprime directamente en hardware térmico ATB bajo protocolo AEA en ~5 segundos.
+metrics: 
+- value: "~5 s"
+  label: "De web check-in a boarding pass físico"
 techStack: ['Python', 'Asyncio', 'WebSockets', 'PyMuPDF', 'PySerial', 'NSIS']
 wireframeType: "browser"
 imageUrl: "/projects/kiosko-autochequeo/kiosko.png"

@@ -42,6 +42,8 @@ export interface ProjectMeta {
   badge?: string;
   order?: number;
   subProjects?: SubProject[];
+  subtitle?: string;  
+  metrics?: { value: string; label: string }[];
 }
 
 export interface Project extends ProjectMeta {
