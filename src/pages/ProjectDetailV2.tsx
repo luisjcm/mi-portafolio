@@ -325,6 +325,11 @@ export default function ProjectDetailV2() {
                 <LazyImage
                   src={mainGallery[0]}
                   alt="Captura web principal"
+                  // NUEVO: esta imagen está arriba del todo (above the fold). `loading="lazy"` le dice
+                  // al navegador "bájala cuando puedas"; aquí queremos lo contrario. Estas props
+                  // pisan el lazy porque LazyImage hace {...props} DESPUÉS de su loading="lazy".
+                  loading="eager"
+                  fetchPriority="high"
                   className="block object-top transition-transform duration-700 group-hover:scale-[1.02]"
                   wrapperClassName="w-full aspect-video"
                 />
