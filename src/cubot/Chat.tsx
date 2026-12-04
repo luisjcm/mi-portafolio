@@ -22,6 +22,54 @@ const formatMessageText = (text: string) => {
   return { __html: formatted };
 };
 
+// =============================================================================
+// NUEVO — GORRITO NAVIDEÑO (guiño temporal)
+// =============================================================================
+
+// ¿Estamos en temporada navideña? Devuelve true del 1 de diciembre al 6 de enero.
+// OJO: en JavaScript los meses van de 0 a 11, así que diciembre = 11 y enero = 0.
+// Como se calcula con la fecha del visitante, el gorro se apaga solo en enero:
+// no tienes que acordarte de quitarlo ni volver a desplegar.
+const isChristmasSeason = (): boolean => {
+  const now = new Date();                       // fecha y hora actual del navegador
+  const month = now.getMonth();                 // 0 = enero ... 11 = diciembre
+  return month === 11 || (month === 0 && now.getDate() <= 6);
+};
+
+// Se evalúa UNA vez al cargar la página (no en cada render), porque la fecha no cambia
+// mientras alguien navega por el portafolio.
+const SHOW_SANTA_HAT = isChristmasSeason();
+
+// El dibujo del gorro. Es un SVG en línea (código, no una imagen): pesa casi nada,
+// no hace una petición de red extra y se ve nítido en cualquier pantalla.
+// `viewBox="0 0 64 56"` define el "lienzo" interno en el que dibujamos (64 de ancho × 56 de alto);
+// el tamaño real en pantalla lo decide el className (w-9 = 36 px) y el SVG se escala solo.
+const SantaHat = () => (
+  <svg
+    viewBox="0 0 64 56"
+    // aria-hidden: es decoración, que los lectores de pantalla lo ignoren.
+    aria-hidden="true"
+    // absolute -top-4 -left-1.5: lo pega arriba a la izquierda del botón, sobresaliendo del círculo.
+    // -rotate-12: lo inclina 12° para que parezca puesto con gracia y no pegado recto.
+    // pointer-events-none: los clics "atraviesan" el gorro y llegan al botón.
+    // drop-shadow: sombrita suave para que se despegue del fondo oscuro.
+    // (Ajustado tras verlo en pantalla: antes -top-4 -left-2 lo dejaba flotando a la izquierda;
+    //  ahora baja 4 px y se acerca 4 px, así el ribete se asienta sobre el borde del círculo.)
+    className="absolute -top-3 -left-1 w-9 md:w-10 -rotate-12 pointer-events-none drop-shadow-md"
+  >
+    {/* Cuerpo rojo: sube desde la base, se curva y el pico cae hacia la derecha. */}
+    <path d="M10 44 C12 24 24 8 42 7 C52 6 58 14 58 24 L54 44 Z" fill="#dc2626" />
+    {/* Pliegue más oscuro a la derecha: da volumen para que no se vea plano. */}
+    <path d="M42 7 C52 6 58 14 58 24 L54 44 L40 44 C46 34 47 18 42 7 Z" fill="#b91c1c" />
+    {/* Pompón blanco en la punta del pico. */}
+    <circle cx="57" cy="26" r="7" fill="#f8fafc" />
+    {/* Ribete blanco de la base: un rectángulo con las esquinas redondeadas (rx). */}
+    <rect x="4" y="40" width="54" height="13" rx="6.5" fill="#f8fafc" />
+    {/* Línea gris tenue en el ribete: sugiere textura de peluche. */}
+    <rect x="8" y="46" width="46" height="2" rx="1" fill="#cbd5e1" opacity="0.7" />
+  </svg>
+);
+
 export const Chat = () => {
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const [isRegistered, setIsRegistered] = useState<boolean>(false);
@@ -156,6 +204,10 @@ export const Chat = () => {
             )}
           </span>
           
+          {/* NUEVO: gorrito navideño. Solo en temporada (SHOW_SANTA_HAT) y solo si Cubot está
+              conectado (!is404): un Cubot "desconectado" con gorro no tendría sentido. */}
+          {SHOW_SANTA_HAT && !is404 && <SantaHat />}
+
           {/* Puntito rojo solo si no es 404 */}
           {!is404 && (
             <span className="absolute -top-1 -right-1 flex h-4 w-4">
