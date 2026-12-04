@@ -14,6 +14,9 @@ import { PhoneIcon, FileIcon, LinkedinIcon, GithubIcon } from '../../components/
 // Foto de perfil; si no carga, muestra una silueta
 function Avatar() {
   const [imageError, setImageError] = useState(false);
+  // NUEVO: ¿ya terminó de bajar la foto? Sin esto no podemos ocultar el texto `alt`
+  // que el navegador dibuja mientras la imagen llega (el bug de las letras en el círculo).
+  const [loaded, setLoaded] = useState(false);
 
   return (
     <div className="w-16 h-16 md:w-20 md:h-20 rounded-full overflow-hidden border border-brand-border bg-brand-surface shrink-0 flex items-center justify-center">
@@ -21,8 +24,21 @@ function Avatar() {
         <img
           src={AVATAR_SRC}
           alt={SITE.name}
-          className="w-full h-full object-cover"
+          // className="w-full h-full object-cover"   ← ORIGINAL
+          // NUEVO: invisible (opacity-0) hasta que cargue, luego fundido de 500 ms.
+          // Mientras tanto se ve el fondo bg-brand-surface del círculo, sin letras.
+          className={`w-full h-full object-cover transition-opacity duration-500 ${
+            loaded ? 'opacity-100' : 'opacity-0'
+          }`}
+          onLoad={() => setLoaded(true)}              // NUEVO: marca la foto como lista
           onError={() => setImageError(true)}
+          // NUEVO: width/height reservan el espacio antes de bajar la imagen (evita saltos).
+          width={80}
+          height={80}
+          // NUEVO: la foto está arriba del todo, así que se pide ya y con prioridad alta.
+          loading="eager"
+          fetchPriority="high"
+          decoding="async"
         />
       ) : (
         <div className="w-full h-full bg-brand-surface-subtle flex items-center justify-center text-brand-muted">

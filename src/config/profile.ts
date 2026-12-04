@@ -23,4 +23,6 @@ export const PROFILE_DETAILS: ProfileDetail[] = [
 ];
 
 // Foto de perfil (archivo dentro de /public)
-export const AVATAR_SRC = '/assets/perfil.jpg';
+// export const AVATAR_SRC = '/assets/perfil.jpg'; // ORIGINAL: 2048x2048 px, 1,78 MB (se conserva el archivo)
+// NUEVO: versión 240x240 px en WebP (~4 KB). El círculo mide 80 px; 240 px cubre pantallas 3x.
+export const AVATAR_SRC = '/assets/perfil.webp';
