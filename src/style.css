@@ -24,60 +24,116 @@
   animation: pageEnter 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-@keyframes slideInRight {
-  0% { opacity: 0; transform: translateX(80px); }
-  100% { opacity: 1; transform: translateX(0); }
+/* =============================================================================
+   TRANSICIÓN ENTRE PESTAÑAS
+   - Las TARJETAS entran una a una (stagger) desde la dirección del viaje.
+   - Solo se animan opacity y transform → los compone la GPU, sin layout ni repintado.
+   - `backwards` (no `forwards`): al terminar, la tarjeta vuelve a su estilo natural y
+     no queda con una capa de GPU permanente ni pisa los hover de Card.
+   ========================================================================== */
+:root {
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@keyframes slideInLeft {
-  0% { opacity: 0; transform: translateX(-80px); }
-  100% { opacity: 1; transform: translateX(0); }
+@keyframes tabItemIn {
+  from {
+    opacity: 0;
+    transform: translate3d(var(--enter-x, 0px), var(--enter-y, 10px), 0);
+  }
 }
 
-.animate-slide-right {
-  /* Aumentado a 1s con una curva de desaceleración extra suave */
-  animation: slideInRight 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+@keyframes tabFadeIn {
+  from { opacity: 0; }
 }
 
-.animate-slide-left {
-  /* Aumentado a 1s con una curva de desaceleración extra suave */
-  animation: slideInLeft 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+@layer components {
+  /* Dirección de entrada (la fija Home según el sentido del cambio de pestaña) */
+  .tab-enter-right { --enter-x: 24px;  --enter-y: 0px; }
+  .tab-enter-left  { --enter-x: -24px; --enter-y: 0px; }
+  .tab-enter-up    { --enter-x: 0px;   --enter-y: 12px; }
+
+  /* .tab-panel-enter → anima los nietos (hijos de la raíz de la pestaña).
+     .stagger         → anima los hijos directos (uso interno de ProjectExplorer). */
+  .tab-panel-enter > * > *,
+  .stagger > * {
+    animation: tabItemIn 520ms var(--ease-out-expo) backwards;
+    animation-delay: calc(var(--i, 0) * 55ms);
+  }
+  /* Índice de escalón (tope en 8: nunca se espera más de ~0.4 s por una tarjeta) */
+  .tab-panel-enter > * > :nth-child(1), .stagger > :nth-child(1) { --i: 0; }
+  .tab-panel-enter > * > :nth-child(2), .stagger > :nth-child(2) { --i: 1; }
+  .tab-panel-enter > * > :nth-child(3), .stagger > :nth-child(3) { --i: 2; }
+  .tab-panel-enter > * > :nth-child(4), .stagger > :nth-child(4) { --i: 3; }
+  .tab-panel-enter > * > :nth-child(5), .stagger > :nth-child(5) { --i: 4; }
+  .tab-panel-enter > * > :nth-child(6), .stagger > :nth-child(6) { --i: 5; }
+  .tab-panel-enter > * > :nth-child(7), .stagger > :nth-child(7) { --i: 6; }
+  .tab-panel-enter > * > :nth-child(n+8), .stagger > :nth-child(n+8) { --i: 7; }
+
+  /* Indicador deslizante de las pestañas (ver Tabs.tsx) */
+  .tab-indicator {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 2px;
+    border-radius: 2px 2px 0 0;
+    background: var(--color-brand-accent);
+    pointer-events: none;
+  }
+  .tab-indicator--animated {
+    transition:
+      transform 420ms var(--ease-out-expo),
+      width 420ms var(--ease-out-expo);
+  }
+  /* Mientras la pestaña nueva carga, el indicador "respira" */
+  .tab-indicator[data-busy] {
+    animation: indicatorBreathe 0.9s ease-in-out infinite;
+  }
+
+  /* ---------- SKELETONS (ver TabSkeleton.tsx) ----------
+     Base translúcida con tus tokens (antes usaba variables que no existían y el
+     brillo quedaba plano) + una franja de luz que cruza con transform. */
+  .sk {
+    position: relative;
+    overflow: hidden;
+    background: color-mix(in srgb, var(--color-brand-border) 38%, transparent);
+  }
+  .sk::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in srgb, var(--color-brand-text) 9%, transparent),
+      transparent
+    );
+    animation: skSweep 1.6s ease-in-out infinite;
+  }
+  .tab-skeleton--delayed {
+    animation: tabFadeIn 250ms ease 150ms backwards;
+  }
 }
 
-/* Skeleton de carga para pestañas lazy */
-.tab-skeleton {
-  display: grid;
-  gap: 1rem;
-  width: 100%;
-  padding: 0.5rem 0;
+@keyframes skSweep {
+  to { transform: translateX(100%); }
 }
-.tab-skeleton--grid {
-  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
-  gap: 0.75rem;
+
+@keyframes indicatorBreathe {
+  50% { opacity: 0.45; }
 }
-.tab-skeleton__item {
-  height: 84px;
-  border-radius: 12px;
-  background: linear-gradient(
-    90deg,
-    var(--color-surface-2, #2f2f2f) 25%,
-    var(--color-surface-1, #2f2f2f) 37%,
-    var(--color-surface-2, #2f2f2f) 63%
-  );
-  background-size: 400% 100%;
-  animation: shimmer 1.2s ease-in-out infinite;
-}
-.tab-skeleton__item--square {
-  aspect-ratio: 1 / 1;
-  height: auto;
-}
-@keyframes shimmer {
-  0%   { background-position: 100% 0; }
-  100% { background-position: -100% 0; }
-}
-/* Respeta a usuarios con reduced motion */
+
+/* Reduced motion: sin desplazamientos ni brillos; solo un fundido corto */
 @media (prefers-reduced-motion: reduce) {
-  .tab-skeleton__item { animation: none; }
+  .tab-panel-enter > * > *,
+  .stagger > * {
+    animation: tabFadeIn 200ms ease backwards;
+    animation-delay: 0ms;
+  }
+  .tab-indicator--animated { transition: none; }
+  .tab-indicator[data-busy] { animation: none; }
+  .sk::after { animation: none; display: none; }
+  .tab-skeleton--delayed { animation: none; }
 }
 
 
