@@ -84,6 +84,18 @@
       transform 420ms var(--ease-out-expo),
       width 420ms var(--ease-out-expo);
   }
+  /* En móvil el indicador es una PASTILLA que cubre la pestaña activa (la barra es
+     una caja segmentada con 4 px de relleno); en escritorio sigue siendo el subrayado. */
+  @media (max-width: 639.98px) {
+    .tab-indicator {
+      top: 4px;
+      bottom: 4px;
+      height: auto;
+      border-radius: 12px;
+      background: color-mix(in srgb, var(--color-brand-accent) 14%, transparent);
+      box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-brand-accent) 40%, transparent);
+    }
+  }
   /* Mientras la pestaña nueva carga, el indicador "respira" */
   .tab-indicator[data-busy] {
     animation: indicatorBreathe 0.9s ease-in-out infinite;

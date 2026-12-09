@@ -1,23 +1,35 @@
 // src/components/ui/Tabs.tsx
 // =============================================================================
-// BARRA DE PESTAÑAS con indicador azul DESLIZANTE.
+// BARRA DE PESTAÑAS responsive, con indicador DESLIZANTE.
 //
-// - Un único indicador que se desplaza (transform) y se ensancha hasta la pestaña
-//   activa, en vez de aparecer/desaparecer en cada botón.
-// - Accesible: roles tablist/tab, aria-selected, flechas ← → Inicio/Fin y foco visible.
-// - En móvil, la pestaña activa se centra sola dentro de la barra con scroll.
-// - Si `busy` es true (la pestaña nueva aún carga) el indicador "respira".
+//  · MÓVIL (< 640 px): control segmentado de 4 columnas iguales. Icono arriba, etiqueta
+//    corta debajo y una pastilla azul que se desliza hasta la pestaña activa.
+//    Las 4 caben siempre: no hay scroll horizontal.
+//  · ESCRITORIO (≥ 640 px): línea de pestañas clásica con icono a la izquierda de la
+//    etiqueta completa y subrayado azul deslizante.
 //
-// DÓNDE CAMBIAR: colores/curva del indicador en style.css (.tab-indicator).
+// Es el MISMO DOM en ambos casos: solo cambian clases Tailwind (sm:) y el estilo del
+// indicador (style.css → .tab-indicator).
+//
+// Accesible: roles tablist/tab, aria-selected, flechas ← → Inicio/Fin y foco visible.
+// Si `busy` es true (la pestaña nueva aún carga) el indicador "respira".
 // =============================================================================
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import type { KeyboardEvent } from 'react';
+import type { ComponentType, KeyboardEvent } from 'react';
+
+export interface TabItem {
+  label: string;
+  /** Etiqueta corta que se usa en móvil. Si falta se usa `label`. */
+  shortLabel?: string;
+  Icon?: ComponentType<{ className?: string; 'aria-hidden'?: boolean }>;
+}
 
 interface TabsProps {
-  tabs: string[];
+  tabs: TabItem[];
+  /** `label` de la pestaña activa. */
   active: string;
-  onChange: (tab: string) => void;
-  onHover?: (tab: string) => void;
+  onChange: (label: string) => void;
+  onHover?: (label: string) => void;
   /** Prefijo para los ids de cada pestaña: `${idPrefix}-0`, `${idPrefix}-1`… */
   idPrefix?: string;
   /** id del panel que controla la barra (aria-controls). */
@@ -51,8 +63,8 @@ export default function Tabs({
     measure();
   }, [active, tabs, measure]);
 
-  // Re-mide si cambia el ancho de la barra (rotar el móvil, redimensionar) o cuando
-  // termina de cargar la fuente Inter (cambia el ancho de los textos).
+  // Re-mide si cambia el ancho de la barra (rotar el móvil, cruzar el breakpoint de
+  // 640 px, redimensionar) o cuando termina de cargar la fuente (cambia el texto).
   useEffect(() => {
     const nav = navRef.current;
     if (!nav) return;
@@ -66,7 +78,8 @@ export default function Tabs({
     };
   }, [measure]);
 
-  // En pantallas estrechas la barra hace scroll: centra la pestaña activa.
+  // Red de seguridad: si por una pantalla muy estrecha la barra llegara a hacer
+  // scroll, centra la pestaña activa.
   useEffect(() => {
     const nav = navRef.current;
     const btn = nav?.querySelector<HTMLElement>('[role="tab"][aria-selected="true"]');
@@ -88,7 +101,7 @@ export default function Tabs({
       : null;
     if (target === null) return;
     event.preventDefault();
-    onChange(tabs[target]);
+    onChange(tabs[target].label);
     navRef.current?.querySelectorAll<HTMLElement>('[role="tab"]')[target]?.focus();
   };
 
@@ -97,33 +110,15 @@ export default function Tabs({
       ref={navRef}
       role="tablist"
       aria-label="Secciones del perfil"
-      className="relative flex gap-6 border-b border-brand-border mb-8 overflow-x-auto scrollbar-hide w-full"
+      className={
+        // móvil: caja segmentada de 4 columnas
+        'relative grid grid-cols-4 w-full mb-6 p-1 overflow-x-auto scrollbar-hide ' +
+        'rounded-2xl border border-brand-border bg-brand-surface/60 ' +
+        // escritorio: línea inferior clásica
+        'sm:flex sm:gap-6 sm:mb-8 sm:p-0 sm:rounded-none sm:border-x-0 sm:border-t-0 sm:bg-transparent'
+      }
     >
-      {tabs.map((tab, index) => {
-        const selected = tab === active;
-        return (
-          <button
-            key={tab}
-            type="button"
-            role="tab"
-            id={`${idPrefix}-${index}`}
-            aria-selected={selected}
-            aria-controls={panelId}
-            tabIndex={selected ? 0 : -1}
-            onMouseEnter={() => onHover?.(tab)}
-            onFocus={() => onHover?.(tab)}
-            onTouchStart={() => onHover?.(tab)}
-            onClick={() => onChange(tab)}
-            onKeyDown={(event) => handleKeyDown(event, index)}
-            className={`pb-4 text-[13px] font-medium transition-colors duration-200 relative whitespace-nowrap cursor-pointer shrink-0 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-accent ${
-              selected ? 'text-brand-text' : 'text-brand-muted hover:text-brand-text'
-            }`}
-          >
-            {tab}
-          </button>
-        );
-      })}
-
+      {/* Va ANTES de los botones para quedar debajo del texto (los botones son relative). */}
       {bar && (
         <span
           aria-hidden="true"
@@ -132,6 +127,40 @@ export default function Tabs({
           style={{ width: bar.w, transform: `translateX(${bar.x}px)` }}
         />
       )}
+
+      {tabs.map(({ label, shortLabel, Icon }, index) => {
+        const selected = label === active;
+        return (
+          <button
+            key={label}
+            type="button"
+            role="tab"
+            id={`${idPrefix}-${index}`}
+            aria-selected={selected}
+            aria-controls={panelId}
+            tabIndex={selected ? 0 : -1}
+            onMouseEnter={() => onHover?.(label)}
+            onFocus={() => onHover?.(label)}
+            onTouchStart={() => onHover?.(label)}
+            onClick={() => onChange(label)}
+            onKeyDown={(event) => handleKeyDown(event, index)}
+            className={
+              // móvil: icono arriba / etiqueta debajo, zona táctil ≥ 56 px
+              'relative flex min-w-0 flex-col items-center gap-1.5 px-0 py-2.5 text-[11px] font-medium ' +
+              'rounded-xl cursor-pointer select-none transition-colors duration-200 ' +
+              'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand-accent ' +
+              // escritorio: icono a la izquierda, subrayado abajo
+              'sm:shrink-0 sm:flex-row sm:gap-2 sm:pt-0 sm:pb-4 sm:text-[13px] sm:whitespace-nowrap ' +
+              'sm:rounded-sm sm:focus-visible:outline-offset-4 ' +
+              (selected ? 'text-brand-text' : 'text-brand-muted hover:text-brand-text')
+            }
+          >
+            {Icon && <Icon aria-hidden className="size-5 shrink-0 sm:size-[15px]" />}
+            <span className="sm:hidden">{shortLabel ?? label}</span>
+            <span className="hidden sm:inline">{label}</span>
+          </button>
+        );
+      })}
     </nav>
   );
 }
