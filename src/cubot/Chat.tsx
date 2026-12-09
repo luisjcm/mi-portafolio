@@ -37,6 +37,9 @@ export const Chat = () => {
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
+  // 🎅 VARIABLE PARA ACTIVAR EL GORRO SOLO EN DICIEMBRE (11 = Diciembre)
+  const isDecember = new Date().getMonth() === 11; 
+
   // 1. ESCUCHAR LOS EVENTOS DE LA PÁGINA 404
   useEffect(() => {
     const handleEnter404 = () => {
@@ -137,7 +140,7 @@ export const Chat = () => {
           aria-label={is404 ? "Cubot desconectado" : "Abrir asistente virtual"}
           disabled={is404}
         >
-          <span className={`transform transition-transform duration-300 ${!is404 && 'group-hover:rotate-12'}`}>
+          <span className={`relative z-10 transform transition-transform duration-300 ${!is404 && 'group-hover:rotate-12'}`}>
             {is404 ? (
               /* ÍCONO X.X DESCONECTADO */
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="w-7 h-7 md:w-8 md:h-8 text-brand-muted">
@@ -151,14 +154,43 @@ export const Chat = () => {
                 <path d="M16.5 11L13.5 14" />
               </svg>
             ) : (
-              /* ÍCONO NORMAL */
-              <Bot className="w-7 h-7 md:w-8 md:h-8 text-brand-text" strokeWidth={1.5} />
+              /* ÍCONO NORMAL CON GORRO */
+              <>
+                <Bot className="w-7 h-7 md:w-8 md:h-8 text-brand-text" strokeWidth={1.5} />
+                
+                {/* ========================================================= */}
+                {/* 🎅 INICIO DEL GORRO DE NAVIDAD (BOTÓN FLOTANTE) 🎅 */}
+                {/* ========================================================= */}
+                {isDecember && (
+                  <svg 
+                    /* 
+                      CAMBIOS:
+                      - -top-[2px]: Subimos el gorro para que no tape los ojos.
+                      - Las coordenadas del SVG (y="7") ahora están más arriba.
+                    */
+                    className="absolute -top-[2px] left-1/2 -translate-x-1/2 w-8 h-8 md:w-9 md:h-9 pointer-events-none drop-shadow-md z-20 -rotate-[12deg]" 
+                    viewBox="0 0 24 24" 
+                    fill="none" 
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    {/* Cuerpo rojo */}
+                    <path d="M 6 9 Q 6 0 14 1 Q 19 2 18 9 Z" fill="#ef4444" />
+                    {/* Borde blanco (peluche) - Ahora está en y="7" para cubrir solo la antena */}
+                    <rect x="5" y="7" width="14" height="3" rx="1.5" fill="#ffffff" />
+                    {/* Pompón blanco */}
+                    <circle cx="18" cy="1" r="2" fill="#ffffff" />
+                  </svg>
+                )}
+                {/* ========================================================= */}
+                {/* 🎅 FIN DEL GORRO DE NAVIDAD 🎅 */}
+                {/* ========================================================= */}
+              </>
             )}
           </span>
           
           {/* Puntito rojo solo si no es 404 */}
           {!is404 && (
-            <span className="absolute -top-1 -right-1 flex h-4 w-4">
+            <span className="absolute -top-1 -right-1 flex h-4 w-4 z-30">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-alert opacity-75"></span>
               <span className="relative inline-flex rounded-full h-4 w-4 bg-brand-alert border-2 border-brand-border"></span>
             </span>
@@ -176,9 +208,32 @@ export const Chat = () => {
           
           <div className="bg-brand-surface/80 backdrop-blur-md p-4 border-b border-brand-border flex items-center justify-between shrink-0">
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 bg-brand-primary rounded-xl flex items-center justify-center shadow-brand-accent/50">
+              
+              {/* CONTENEDOR DEL AVATAR EN LA CABECERA */}
+              <div className="relative w-9 h-9 bg-brand-primary rounded-xl flex items-center justify-center shadow-brand-accent/50">
                 <Bot className="w-5 h-5 text-brand-text" strokeWidth={2} />
+                
+                {/* ========================================================= */}
+                {/* 🎅 INICIO DEL GORRO DE NAVIDAD (CABECERA DEL CHAT) 🎅 */}
+                {/* ========================================================= */}
+                {isDecember && (
+                  <svg 
+                    className="absolute -top-[1px] left-1/2 -translate-x-1/2 w-6 h-6 pointer-events-none drop-shadow-sm z-20 -rotate-[12deg]" 
+                    viewBox="0 0 24 24" 
+                    fill="none" 
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path d="M 6 9 Q 6 0 14 1 Q 19 2 18 9 Z" fill="#ef4444" />
+                    <rect x="5" y="7" width="14" height="3" rx="1.5" fill="#ffffff" />
+                    <circle cx="18" cy="1" r="2" fill="#ffffff" />
+                  </svg>
+                )}
+                {/* ========================================================= */}
+                {/* 🎅 FIN DEL GORRO DE NAVIDAD 🎅 */}
+                {/* ========================================================= */}
+                
               </div>
+
               <div>
                 <h3 className="text-brand-muted font-bold text-sm leading-tight">Cubot</h3>
                 <p className="text-brand-accent text-[11px] font-medium flex items-center gap-1.5 mt-0.5">
