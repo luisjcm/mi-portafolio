@@ -158,32 +158,19 @@ export const Chat = () => {
               <>
                 <Bot className="w-7 h-7 md:w-8 md:h-8 text-brand-text" strokeWidth={1.5} />
                 
-                {/* ========================================================= */}
-                {/* 🎅 INICIO DEL GORRO DE NAVIDAD (BOTÓN FLOTANTE) 🎅 */}
-                {/* ========================================================= */}
+                {/* 🎅 GORRO DE NAVIDAD (BOTÓN FLOTANTE) */}
                 {isDecember && (
                   <svg 
-                    /* 
-                      CAMBIOS:
-                      - -top-[2px]: Subimos el gorro para que no tape los ojos.
-                      - Las coordenadas del SVG (y="7") ahora están más arriba.
-                    */
                     className="absolute -top-[2px] left-1/2 -translate-x-1/2 w-8 h-8 md:w-9 md:h-9 pointer-events-none drop-shadow-md z-20 -rotate-[12deg]" 
                     viewBox="0 0 24 24" 
                     fill="none" 
                     xmlns="http://www.w3.org/2000/svg"
                   >
-                    {/* Cuerpo rojo */}
                     <path d="M 6 9 Q 6 0 14 1 Q 19 2 18 9 Z" fill="#ef4444" />
-                    {/* Borde blanco (peluche) - Ahora está en y="7" para cubrir solo la antena */}
                     <rect x="5" y="7" width="14" height="3" rx="1.5" fill="#ffffff" />
-                    {/* Pompón blanco */}
                     <circle cx="18" cy="1" r="2" fill="#ffffff" />
                   </svg>
                 )}
-                {/* ========================================================= */}
-                {/* 🎅 FIN DEL GORRO DE NAVIDAD 🎅 */}
-                {/* ========================================================= */}
               </>
             )}
           </span>
@@ -214,22 +201,30 @@ export const Chat = () => {
                 <Bot className="w-5 h-5 text-brand-text" strokeWidth={2} />
                 
                 {/* ========================================================= */}
-                {/* 🎅 INICIO DEL GORRO DE NAVIDAD (CABECERA DEL CHAT) 🎅 */}
+                {/* 🎅 GORRO DE NAVIDAD (CABECERA) - CORREGIDO 🎅 */}
                 {/* ========================================================= */}
                 {isDecember && (
                   <svg 
-                    className="absolute -top-[1px] left-1/2 -translate-x-1/2 w-6 h-6 pointer-events-none drop-shadow-sm z-20 -rotate-[12deg]" 
+                    /* 
+                      CAMBIOS DEFINITIVOS AQUÍ:
+                      - top-0: Lo ancla al borde superior del recuadro azul (justo donde está la antena).
+                      - -translate-x-1/2: Lo centra perfectamente.
+                      - -rotate-[10deg]: Un giro sutil.
+                      - Ajusté el SVG interno para que la base blanca sea un poco más gruesa.
+                    */
+                    className="absolute top-0 left-1/2 -translate-x-1/2 w-7 h-7 pointer-events-none drop-shadow-md z-20 -rotate-[10deg]" 
                     viewBox="0 0 24 24" 
                     fill="none" 
                     xmlns="http://www.w3.org/2000/svg"
                   >
-                    <path d="M 6 9 Q 6 0 14 1 Q 19 2 18 9 Z" fill="#ef4444" />
-                    <rect x="5" y="7" width="14" height="3" rx="1.5" fill="#ffffff" />
-                    <circle cx="18" cy="1" r="2" fill="#ffffff" />
+                    {/* Cuerpo rojo */}
+                    <path d="M 5 11 Q 5 2 14 2 Q 19 3 18 11 Z" fill="#ef4444" />
+                    {/* Borde blanco (peluche) */}
+                    <rect x="4" y="9.5" width="16" height="3.5" rx="1.75" fill="#ffffff" />
+                    {/* Pompón blanco */}
+                    <circle cx="18" cy="2" r="2.5" fill="#ffffff" />
                   </svg>
                 )}
-                {/* ========================================================= */}
-                {/* 🎅 FIN DEL GORRO DE NAVIDAD 🎅 */}
                 {/* ========================================================= */}
                 
               </div>
