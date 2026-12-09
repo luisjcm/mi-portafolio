@@ -8,6 +8,7 @@ import { useSlideTabs } from '../features/home/useSlideTabs';
 import { useDelayedFlag } from '../features/home/useDelayedFlag';
 
 const LABELS = HOME_TABS.map((tab) => tab.label);
+const TAB_ITEMS = HOME_TABS.map(({ label, shortLabel, icon }) => ({ label, shortLabel, Icon: icon }));
 const TAB_ID = 'home-tab';
 const PANEL_ID = 'home-tabpanel';
 
@@ -48,7 +49,7 @@ export default function Home() {
       <ProfileHeader />
 
       <Tabs
-        tabs={LABELS}
+        tabs={TAB_ITEMS}
         active={active}
         onChange={select}
         onHover={preload}
