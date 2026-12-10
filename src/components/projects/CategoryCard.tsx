@@ -32,7 +32,7 @@ export default function CategoryCard({ category, count, onSelect }: CategoryCard
       {/* Contenido de Texto (Al lado derecho) */}
       <div className="flex flex-col flex-1 h-full min-h-[80px]">
         <div>
-          <h3 className="text-lg font-bold text-brand-text transition-colors group-hover:text-brand-accent leading-tight">
+          <h3 className="text-sm font-bold text-brand-text transition-colors group-hover:text-brand-accent leading-tight">
             {getCategoryLabel(category)}
           </h3>
           <p className="text-xs text-brand-muted mt-1">
