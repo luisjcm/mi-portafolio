@@ -1,4 +1,13 @@
 [
+
+  {
+    "id": 4,
+    "title": "Diplomado en Instrumentación Industrial y Petrolera",
+    "institution": "Centro Educativo Tecnológico CETEC",
+    "date": "Ago 2026 - Dic 2026",
+    "featured": true,
+    "description": ""
+  },
   {
     "id": 3,
     "title": "Certificaciones y Formación Continua",
