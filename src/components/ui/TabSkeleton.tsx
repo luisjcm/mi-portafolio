@@ -65,40 +65,57 @@ const VARIANTS: Record<SkeletonVariant, () => React.ReactElement> = {
     </div>
   ),
 
-  // Imita TrayectoriaTab (línea de tiempo con nodos)
+  // Imita TrayectoriaTab (línea de tiempo: nodo + tarjeta con filas etiqueta │ texto)
   timeline: () => (
-    <div className="relative border-l border-brand-border ml-3 pl-8 py-2 space-y-10">
-      {[0, 1, 2].map((i) => (
+    <div className="relative space-y-6 pl-7 sm:pl-9">
+      {[0, 1].map((i) => (
         <div key={i} className="relative">
-          <Sk className="absolute -left-10 top-1.5 h-2.5 w-2.5 rounded-full" />
-          <Sk className="h-4 w-2/3" />
-          <Sk className="h-3 w-1/3 mt-2 mb-3" />
-          <div className="space-y-2">
-            <Sk className="h-3 w-full" />
-            <Sk className="h-3 w-11/12" />
-            <Sk className="h-3 w-4/5" />
-          </div>
+          <Sk className="absolute -left-7 top-[22px] h-[15px] w-[15px] rounded-full sm:-left-9" />
+          <Card className="p-4 sm:p-5">
+            <Sk className="h-4 w-2/3" />
+            <Sk className="mb-4 mt-2 h-3 w-1/2" />
+            <div className="divide-y divide-brand-border/50">
+              {[0, 1, 2].map((row) => (
+                <div key={row} className="grid gap-1 py-3 first:pt-0 last:pb-0 sm:grid-cols-[10.5rem_1fr] sm:gap-x-4">
+                  <Sk className="h-3.5 w-28" />
+                  <div className="space-y-2">
+                    <Sk className="h-3 w-full" />
+                    <Sk className="h-3 w-4/5" />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </Card>
         </div>
       ))}
     </div>
   ),
 
-  // Imita FormacionTab (tarjetas con icono redondo)
+  // Imita FormacionTab (tarjeta con icono, título, institución y etiqueta de fecha)
   education: () => (
     <div className="space-y-6">
-      {[0, 1, 2].map((i) => (
-        <Card key={i} className="flex gap-4 p-4 md:p-5">
-          <Sk className="mt-1 h-10 w-10 shrink-0 rounded-full" />
-          <div className="flex-1">
-            <Sk className="h-4 w-3/4" />
-            <Sk className="h-3 w-1/2 mt-2 mb-3" />
-            {i === 0 && (
-              <div className="space-y-2">
-                <Sk className="h-3 w-full" />
-                <Sk className="h-3 w-5/6" />
-              </div>
-            )}
+      {[0, 1].map((i) => (
+        <Card key={i} className="p-4 sm:p-5">
+          <div className="flex gap-4">
+            <Sk className="h-10 w-10 shrink-0 rounded-full" />
+            <div className="flex-1">
+              <Sk className="h-4 w-3/4" />
+              <Sk className="mt-2 h-3 w-1/2" />
+              <Sk className="mt-2 h-5 w-28 rounded-full sm:hidden" />
+            </div>
+            <Sk className="hidden h-5 w-28 rounded-full sm:block" />
           </div>
+          {i === 0 && (
+            <div className="mt-4 divide-y divide-brand-border/50 border-t border-brand-border/60 pt-4 sm:pl-14">
+              {[0, 1, 2].map((row) => (
+                <div key={row} className="grid gap-x-4 gap-y-1 py-3 first:pt-0 last:pb-0 sm:grid-cols-[10rem_1fr_auto]">
+                  <Sk className="h-3 w-20" />
+                  <Sk className="h-3.5 w-4/5" />
+                  <Sk className="hidden h-3 w-16 sm:block" />
+                </div>
+              ))}
+            </div>
+          )}
         </Card>
       ))}
     </div>
