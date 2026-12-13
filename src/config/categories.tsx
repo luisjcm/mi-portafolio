@@ -34,7 +34,7 @@ const CATEGORIES: Record<string, CategoryInfo> = {
     colorClass: 'text-white bg-brand-primary border-brand-primary shadow-md' 
   },
   python: { 
-    label: 'Python / Data', 
+    label: 'Python', 
     icon: <SiPython className={ICON_CLASS} />, 
     colorClass: 'text-white bg-brand-primary border-brand-primary shadow-md' 
   },
