@@ -136,13 +136,18 @@ export default function SobreMi() {
               <div className="space-y-6">
                 <div className="relative pl-5 border-l border-brand-accent/30 hover:border-brand-accent transition-colors">
                   <div className="absolute w-2.5 h-2.5 bg-brand-accent rounded-full -left-[5.5px] top-1 shadow-[0_0_8px_rgba(59,130,246,0.8)]"></div>
-                  <h4 className="text-brand-text font-semibold text-[14px]">Analista HelpDesk IT</h4>
-                  <p className="text-brand-muted text-[13px] mt-1">Avior Airlines • 2020 - Pres.</p>
+                  <h4 className="text-brand-text font-semibold text-[14px]">Analista de HelpDesk IT</h4>
+                  <p className="text-brand-muted text-[13px] mt-1">Avior Airlines • 2020 - Presente.</p>
                 </div>
                 <div className="relative pl-5 border-l border-brand-border hover:border-brand-accent/50 transition-colors">
                   <div className="absolute w-2 h-2 bg-brand-surface-subtle rounded-full -left-[4.5px] top-1.5"></div>
                   <h4 className="text-brand-text font-semibold text-[14px]">Web Developer WordPress</h4>
                   <p className="text-brand-muted text-[13px] mt-1">Freelance</p>
+                </div>
+                <div className="relative pl-5 border-l border-brand-border hover:border-brand-accent/50 transition-colors">
+                  <div className="absolute w-2 h-2 bg-brand-surface-subtle rounded-full -left-[4.5px] top-1.5"></div>
+                  <h4 className="text-brand-text font-semibold text-[14px]">Agente de Centro de Contacto Telefónico</h4>
+                  <p className="text-brand-muted text-[13px] mt-1">Avior Airlines • 2018 - 2020</p>
                 </div>
               </div>
             </div>
@@ -155,7 +160,12 @@ export default function SobreMi() {
               <div className="space-y-6">
                 <div className="relative pl-5 border-l border-brand-accent/30 hover:border-brand-accent transition-colors">
                   <div className="absolute w-2.5 h-2.5 bg-brand-accent rounded-full -left-[5.5px] top-1 shadow-[0_0_8px_rgba(59,130,246,0.8)]"></div>
-                  <h4 className="text-brand-text font-semibold text-[14px]">Master Full Stack Dev</h4>
+                  <h4 className="text-brand-text font-semibold text-[14px]">Diplomado en Instrumentación Industrial y Petrolera</h4>
+                  <p className="text-brand-muted text-[13px] mt-1">Centro Educativo Tecnológico - CETEC</p>
+                </div>
+                <div className="relative pl-5 border-l border-brand-accent/30 hover:border-brand-accent transition-colors">
+                  <div className="absolute w-2.5 h-2.5 bg-brand-surface-subtle rounded-full -left-[5.5px] top-1 shadow-[0_0_8px_rgba(59,130,246,0.8)]"></div>
+                  <h4 className="text-brand-text font-semibold text-[14px]">Master in Full Stack Developer</h4>
                   <p className="text-brand-muted text-[13px] mt-1">DiplomadosOnline.com</p>
                 </div>
                 <div className="relative pl-5 border-l border-brand-border hover:border-brand-accent/50 transition-colors">
